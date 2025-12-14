@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan - JetWash Express</title>
+    
+    <!-- Font Google (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Library Animasi (AOS) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- 
+       PERBAIKAN JALUR CSS:
+       Karena file ini ada di dalam folder 'pages', kita harus mundur (../) 
+       untuk mengambil file css di folder assets.
+    -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <!-- Style Internal untuk Jaga-jaga (Biar tampilan tetap bagus jika CSS eksternal bermasalah) -->
+    <style>
+        /* RESET CSS */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #004aad;
+            --dark: #002a61;
+            --accent: #ffb700;
+            --light: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; transition: 0.3s; }
+
+        /* NAVBAR */
+        nav {
+            background: var(--dark);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+        .logo span { color: var(--accent); }
+
+        .nav-links { display: flex; gap: 25px; align-items: center; }
+        
+        .nav-links a {
+            color: rgba(255,255,255,0.8);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .btn-pesan {
+            background: var(--accent);
+            color: var(--dark) !important;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700 !important;
+        }
+        .btn-pesan:hover { transform: scale(1.05); background: #ffcc33; }
+
+        /* HEADER */
+        .page-header {
+            background: linear-gradient(rgba(0, 42, 97, 0.8), rgba(0, 42, 97, 0.8)), url('https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            margin-bottom: 50px;
+        }
+
+        .header-content h1 { font-size: 2.5rem; font-weight: 800; }
+
+        /* GRID CONTENT */
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        .grid-layanan {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        /* CARD */
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #eee;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 74, 173, 0.15);
+        }
+
+        .card-img-wrapper { height: 200px; overflow: hidden; }
+        .card-img-wrapper img {
+            width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s;
+        }
+        .card:hover .card-img-wrapper img { transform: scale(1.1); }
+
+        .card-body { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
+        .card-body h3 { color: var(--dark); margin-bottom: 10px; font-size: 1.3rem; }
+        .price-tag { 
+            background: #eef6ff; color: var(--primary); padding: 5px 10px; 
+            border-radius: 5px; font-weight: 600; display: inline-block; margin-bottom: 15px; 
+        }
+        
+        .btn-card {
+            margin-top: auto;
+            text-align: center;
+            background: var(--dark);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        .btn-card:hover { background: var(--primary); }
+
+        /* FOOTER */
+        footer { background: #222; color: #888; text-align: center; padding: 20px; margin-top: 50px; }
+
+        /* WA FLOAT */
+        .wa-float {
+            position: fixed; bottom: 30px; right: 30px;
+            background: #25d366; color: white; padding: 12px 25px;
+            border-radius: 50px; font-weight: bold;
+            display: flex; align-items: center; gap: 10px; z-index: 999;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .wa-float img { width: 24px; height: 24px; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGASI -->
+    <nav data-aos="fade-down">
+        <div class="nav-container">
+            <div class="logo">JETWASH <span>EXPRESS</span></div>
+            
+            <!-- MENU LINK (BAGIAN INI YANG SAYA PERBAIKI) -->
+            <div class="nav-links">
+                
+                <!-- 
+                   PERHATIKAN: href="../index.html"
+                   Ini artinya: Keluar dari folder 'pages', cari 'index.html' di luar.
+                -->
+                <a href="../index.html">Beranda</a>
+                
+                <!-- Link sesama file di dalam folder 'pages' tidak perlu ../ -->
+                <a href="layanan.html" class="active">Layanan</a>
+                <a href="contact.html">Tentang & Lokasi</a>
+                <a href="booking.html" class="btn-pesan">Booking Sekarang</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HEADER / BANNER -->
+    <header class="page-header">
+        <div class="header-content" data-aos="fade-up">
+            <h1>Katalog Layanan Premium</h1>
+            <p>Pilih perawatan terbaik untuk mobil kesayangan Anda</p>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <section class="container">
+        
+        <div style="text-align:center; margin-bottom:50px;" data-aos="fade-up">
+            <h2 style="color:var(--dark); font-size:2rem; margin-bottom:10px;">Standar Kualitas</h2>
+            <p>Menggunakan peralatan modern dan sampo pH balanced yang aman.</p>
+        </div>
+
+        <div class="grid-layanan">
+            
+            <!-- Card 1 -->
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=600&q=80" alt="Cuci Mobil">
+                </div>
+                <div class="card-body">
+                    <h3>🚿 Cuci Hidrolik</h3>
+                    <div class="price-tag">Mulai Rp 50.000</div>
+                    <p>Cuci bersih total hingga kolong sasis menggunakan mesin hidrolik H-Track.</p>
+                    <a href="detail-cuci.html" class="btn-card">Lihat Detail</a>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=600&q=80" alt="Interior">
+                </div>
+                <div class="card-body">
+                    <h3>🛋️ Salon Interior</h3>
+                    <div class="price-tag">Mulai Rp 350.000</div>
+                    <p>Layanan deep cleaning untuk jok, plafon, dan karpet dasar agar bebas bau & bakteri.</p>
+                    <a href="detail-interior.html" class="btn-card">Lihat Detail</a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=600&q=80" alt="Poles Body">
+                </div>
+                <div class="card-body">
+                    <h3>✨ Poles & Coating</h3>
+                    <div class="price-tag">Mulai Rp 800.000</div>
+                    <p>Hilangkan baret halus dan jamur body. Mobil kembali kilap seperti baru keluar showroom.</p>
+                    <a href="detail-poles.html" class="btn-card">Lihat Detail</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="copyright">&copy; 2025 JetWash Express Sentul.</div>
+    </footer>
+
+    <a href="https://wa.me/6282139322323" target="_blank" class="wa-float" data-aos="fade-left">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WA"> 
+        Chat Admin
+    </a>
+
+    <!-- SCRIPT -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true });
+    </script>
+    
+    <!-- 
+       PERBAIKAN JALUR JS:
+       Mundur satu folder (../) untuk ke folder assets/js
+    -->
+    <script src="../assets/js/script.js"></script>
+
+</body>
+</html>

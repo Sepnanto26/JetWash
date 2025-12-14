@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Premium - JetWash Express</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        body {
+            background: linear-gradient(rgba(10, 20, 30, 0.8), rgba(10, 20, 30, 0.9)), 
+                        url('https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1600&q=80') !important;
+            background-size: cover !important;
+            background-position: center !important;
+            background-attachment: fixed !important;
+            background-repeat: no-repeat !important;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            color: #333;
+        }
+        nav {
+            background: transparent !important;
+            box-shadow: none !important;
+            padding-top: 20px;
+            position: relative !important;
+        }
+        .btn-back-menu {
+            color: white; border: 2px solid rgba(255,255,255,0.3); padding: 8px 20px;
+            border-radius: 50px; font-size: 0.9rem; background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px); text-decoration: none; display: inline-block;
+        }
+        .btn-back-menu:hover { background: #ffae00; border-color: #ffae00; color: white; }
+        .booking-container { max-width: 700px; margin: 40px auto 140px; padding: 0 20px; }
+        .booking-header { text-align: center; color: white; margin-bottom: 30px; }
+        .booking-header h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 5px; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        .booking-header p { color: rgba(255,255,255,0.8); }
+        
+        .form-card {
+            background: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(10px);
+            border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.3); overflow: hidden;
+            margin-bottom: 25px; border: 1px solid rgba(255,255,255,0.5); transition: transform 0.3s;
+        }
+        .form-header {
+            background: #f1f5f9; padding: 15px 25px; font-weight: 700; color: #002a61;
+            border-bottom: 1px solid #e0e0e0; display: flex; align-items: center; gap: 10px;
+        }
+        .form-header-toggle {
+            background: #f1f5f9; padding: 15px 25px; display: flex; justify-content: space-between;
+            align-items: center; cursor: pointer; border-bottom: 1px solid #e0e0e0;
+        }
+        .toggle-title { font-weight: 700; color: #002a61; display: flex; align-items: center; gap: 10px; }
+        .form-body { padding: 25px; }
+        .input-group label { color: #444; font-weight: 600; display: block; margin-bottom: 8px; }
+        input, select, textarea {
+            background: #fff; border: 2px solid #ddd; border-radius: 10px; padding: 12px 15px;
+            width: 100%; box-sizing: border-box; transition: 0.3s; font-weight: 500; color: #333; font-family: inherit;
+        }
+        .radio-box {
+            border: 2px solid #eee; border-radius: 12px; padding: 15px; margin-bottom: 10px;
+            display: flex; align-items: center; gap: 15px; cursor: pointer; transition: 0.3s; background: white;
+        }
+        .radio-box:hover { background: #f0f8ff; border-color: #004aad; }
+        .radio-box input[type="radio"] { width: 20px; height: 20px; accent-color: #004aad; margin: 0; }
+        
+        /* FOOTER */
+        .booking-footer {
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(0,0,0,0.1); padding: 15px 20px;
+            position: fixed; bottom: 0; left: 0; width: 100%; z-index: 9999;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.15);
+        }
+        .footer-content { max-width: 700px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
+        .total-price { font-size: 1.6rem; font-weight: 800; color: #004aad; line-height: 1; }
+        .estimasi-badge { font-size: 0.8rem; background: #e3f2fd; color: #004aad; padding: 2px 8px; border-radius: 4px; font-weight: bold; }
+        
+        .btn-checkout {
+            background: linear-gradient(45deg, #25d366, #128c7e); color: white; border: none;
+            padding: 12px 30px; border-radius: 50px; font-weight: 700; font-size: 1rem; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4); display: flex; align-items: center; gap: 10px;
+        }
+        .btn-checkout:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37, 211, 102, 0.6); }
+
+        /* SWITCH */
+        .switch { position: relative; display: inline-block; width: 50px; height: 26px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: #004aad; }
+        input:checked + .slider:before { transform: translateX(24px); }
+        .hidden-section { display: none; }
+        .active-section { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity:0; transform:translateY(-10px); } to { opacity:1; transform:translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <nav data-aos="fade-down">
+        <div class="nav-container">
+            <div class="logo" style="color:white; text-shadow:0 2px 5px rgba(0,0,0,0.5);">JETWASH EXPRESS</div>
+            <div class="nav-links">
+                <a href="../index.html" class="btn-back-menu"><i class="fas fa-times"></i> Batal & Kembali</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="booking-container">
+        <div class="booking-header" data-aos="zoom-in">
+            <h2>Formulir Pemesanan</h2>
+            <p>Silakan isi data dan pilih layanan perawatan terbaik untuk mobil Anda.</p>
+        </div>
+
+        <!-- FORM BOOKING -->
+        <!-- Action kosong karena submit di-handle oleh Javascript -->
+        <form id="bookingForm">
+            
+            <!-- 1. DATA PELANGGAN -->
+            <div class="form-card" data-aos="fade-up">
+                <div class="form-header"><i class="fas fa-user"></i> Data Diri & Kendaraan</div>
+                <div class="form-body">
+                    <div class="input-group">
+                        <label>Nama Pemilik</label>
+                        <input type="text" id="nama" placeholder="Contoh: Budi Santoso" required>
+                    </div>
+                    <div class="input-group" style="margin-top:15px;">
+                        <label>Nomor WhatsApp (Aktif)</label>
+                        <input type="number" id="no_wa" placeholder="Contoh: 08123456789" required>
+                    </div>
+                    <div class="input-group" style="margin-top:15px;">
+                        <label>Jenis & Plat Mobil</label>
+                        <input type="text" id="mobil" placeholder="Contoh: Pajero Sport Hitam (B 1234 XYZ)" required>
+                    </div>
+                    <div class="input-group" style="margin-top:15px;">
+                        <label>Ukuran Mobil (Untuk Kalkulasi Harga)</label>
+                        <select id="ukuran_mobil" onchange="hitungTotal()" style="cursor:pointer;">
+                            <option value="s">🚗 Small (Brio, Agya, Jazz, Raize)</option>
+                            <option value="m">🚙 Medium (Avanza, Rush, HRV, Innova)</option>
+                            <option value="l">🚌 Large (Pajero, Fortuner, Alphard)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. LAYANAN CUCI (DEFAULT: OFF) -->
+            <div class="form-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="form-header-toggle">
+                    <div class="toggle-title"><i class="fas fa-shower"></i> Cuci Mobil</div>
+                    <label class="switch">
+                        <input type="checkbox" id="check_cuci" onchange="toggleSection('section_cuci')">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div id="section_cuci" class="form-body hidden-section">
+                    <label class="radio-box">
+                        <input type="radio" name="paket_cuci" value="regular" onchange="hitungTotal()">
+                        <div>
+                            <strong style="display:block; color:#002a61;">Regular Wash (Cuci Body)</strong>
+                            <small style="color:#777;">Snow wash, semir ban, vacuum ringan.</small>
+                        </div>
+                    </label>
+
+                    <label class="radio-box" style="border-color:#004aad; background:#f8fbff;">
+                        <!-- CHECKED dihilangkan agar user memilih sendiri -->
+                        <input type="radio" name="paket_cuci" value="hidrolik" onchange="hitungTotal()">
+                        <div>
+                            <strong style="display:block; color:#004aad;">Resik Total (Hidrolik) <i class="fas fa-star" style="color:gold; font-size:0.8rem;"></i></strong>
+                            <small style="color:#555;">+ Angkat sasis, cuci kolong detail, vacuum interior.</small>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 3. SALON INTERIOR (DEFAULT: OFF) -->
+            <div class="form-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="form-header-toggle">
+                    <div class="toggle-title"><i class="fas fa-couch"></i> Salon Interior</div>
+                    <label class="switch">
+                        <input type="checkbox" id="check_interior" onchange="toggleSection('section_interior')">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div id="section_interior" class="form-body hidden-section">
+                    <p style="margin-bottom:10px; font-weight:bold;">Pilih paket kebersihan interior:</p>
+                    <select id="paket_interior" onchange="hitungTotal()">
+                        <option value="bronze">🥉 Bronze (Vacuum + Dressing) - Rp 250rb</option>
+                        <option value="silver">🥈 Silver (Cuci Jok & Plafon) - Rp 450rb</option>
+                        <option value="gold">🥇 Gold (Bongkar Jok + Karpet) - Rp 750rb</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 4. POLES BODY (DEFAULT: OFF) -->
+            <div class="form-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="form-header-toggle">
+                    <div class="toggle-title"><i class="fas fa-gem"></i> Poles & Coating</div>
+                    <label class="switch">
+                        <input type="checkbox" id="check_poles" onchange="toggleSection('section_poles')">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+                <div id="section_poles" class="form-body hidden-section">
+                    <p style="margin-bottom:10px; font-weight:bold;">Pilih tingkat kilap:</p>
+                    <select id="paket_poles" onchange="hitungTotal()">
+                        <option value="bronze">🛡️ Bronze (Wax/Sealant) - Rp 200rb</option>
+                        <option value="silver">✨ Silver (3 Step Polish) - Rp 500rb+</option>
+                        <option value="gold">💎 Gold (Nano Ceramic Coating) - Rp 1.5jt+</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 5. WAKTU & JADWAL -->
+            <div class="form-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="form-body">
+                    <div class="input-group">
+                        <label><i class="far fa-clock"></i> Rencana Kedatangan</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="date" id="tanggal" required style="flex:1;">
+                            <input type="time" id="jam" required style="flex:1;">
+                        </div>
+                    </div>
+                    <div class="input-group" style="margin-top:15px;">
+                        <label>Catatan Tambahan (Opsional)</label>
+                        <textarea id="catatan" rows="2" placeholder="Contoh: Tolong bersihkan noda susu di jok belakang"></textarea>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- INPUT HIDDEN UNTUK TOTAL HARGA -->
+            <input type="hidden" id="total_harga_input" name="total_harga" value="0">
+        </form>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="booking-footer">
+        <div class="footer-content">
+            <div class="price-info">
+                <div class="total-label">Estimasi Pengerjaan: <span id="estimasi_waktu" class="estimasi-badge">0 Jam</span></div>
+                <div class="total-price" id="total_harga">Rp 0</div>
+            </div>
+            <!-- Panggil fungsi kirimPesanan -->
+            <button onclick="kirimPesanan(event)" class="btn-checkout">
+                Booking via WA <i class="fab fa-whatsapp"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init();</script>
+    <!-- Script Mundur 1 Folder -->
+    <script src="../assets/js/script-booking.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poles & Coating - JetWash Express</title>
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Animasi -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- CSS Utama -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        /* Variabel Warna */
+        :root { --primary: #004aad; --dark: #002a61; --accent: #ffb700; --light: #f4f7f6; --danger: #d9534f; }
+        
+        body { font-family: 'Poppins', sans-serif; background: var(--light); color: #333; margin: 0; padding: 0; }
+        
+        /* NAVBAR TRANSPARAN */
+        nav {
+            position: absolute;
+            top: 0; left: 0; width: 100%;
+            padding: 20px 40px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000;
+            background: transparent;
+        }
+        
+        .logo { font-weight: 800; font-size: 1.5rem; text-transform: uppercase; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.8); }
+        
+        .btn-back { 
+            color: white; text-decoration: none; font-weight: 600; 
+            display: flex; align-items: center; gap: 8px; 
+            background: rgba(0,0,0,0.5); padding: 8px 15px; border-radius: 50px;
+            backdrop-filter: blur(5px); transition: 0.3s;
+        }
+        .btn-back:hover { background: var(--accent); color: black; }
+
+        /* HERO SECTION (BACKGROUND DARI FILE poles mobil.jpg) */
+        .detail-hero {
+            position: relative;
+            height: 75vh;
+            width: 100%;
+            /* UPDATE: Menggunakan file 'poles mobil.jpg' */
+            background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('../assets/images/poles mobil.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; color: white;
+            padding: 20px;
+        }
+
+        .hero-text h1 { 
+            font-size: 3.5rem; font-weight: 800; margin-bottom: 10px; color: var(--accent); 
+            text-shadow: 0 4px 15px rgba(0,0,0,0.8); letter-spacing: 1px;
+        }
+        .hero-text p { 
+            font-size: 1.2rem; max-width: 700px; line-height: 1.6; 
+            text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+        }
+
+        .container { max-width: 1000px; margin: auto; padding: 60px 20px; }
+
+        /* PROBLEM SECTION */
+        .problem-section h2 { text-align: center; margin-bottom: 50px; color: var(--dark); font-weight: 800; font-size: 2rem; }
+        
+        .problem-card {
+            background: white; border-radius: 15px; overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08); margin-bottom: 30px;
+            display: flex; align-items: center; border-left: 6px solid var(--danger);
+        }
+        
+        .problem-img { width: 250px; height: 200px; flex-shrink: 0; background: #ddd; }
+        .problem-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        
+        .problem-text { padding: 30px; }
+        .problem-text h3 { color: var(--danger); margin-bottom: 10px; font-weight: 700; font-size: 1.3rem; }
+
+        /* CLUE BOX */
+        .clue-box {
+            background: #fff; border: 2px dashed var(--primary); border-radius: 15px; padding: 40px; margin: 60px 0;
+            text-align: center;
+        }
+        .clue-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 20px; }
+        .clue-item { background: #f8fbff; padding: 12px 25px; border-radius: 50px; font-weight: 600; color: #555; border: 1px solid #e0e0e0; }
+        .clue-item span { color: var(--danger); margin-right: 8px; font-weight: 900; }
+
+        /* WARNING */
+        .important-note {
+            background: #fff8e1; color: #856404; padding: 25px; border-radius: 12px; border-left: 6px solid #ffc107;
+            margin-bottom: 60px; font-size: 1rem; display: flex; gap: 20px; align-items: center;
+        }
+
+        /* PRICING */
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .plan-card {
+            background: white; border-radius: 20px; padding: 35px; border: 1px solid #eee;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08); position: relative; overflow: hidden; transition: 0.3s;
+        }
+        .plan-card:hover { transform: translateY(-10px); }
+        .plan-card.premium { border: 2px solid var(--accent); background: linear-gradient(to bottom right, #fff, #fffdf5); }
+        .badge {
+            position: absolute; top: 20px; right: -35px; background: var(--accent); color: #000;
+            padding: 7px 40px; transform: rotate(45deg); font-weight: 800; font-size: 0.8rem;
+        }
+        .plan-price { font-size: 2rem; font-weight: 700; color: var(--primary); margin-bottom: 25px; }
+        .plan-features li { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px dashed #eee; list-style: none; }
+        .plan-features li::before { content: "✔"; color: #2ecc71; margin-right: 12px; font-weight: 900; }
+        
+        .btn-book {
+            display: block; width: 100%; text-align: center; padding: 15px; border-radius: 50px;
+            text-decoration: none; font-weight: 700; transition: 0.3s; text-transform: uppercase;
+        }
+        .btn-basic { background: var(--dark); color: white; }
+        .btn-premium { background: var(--accent); color: #002a61; }
+        .btn-premium:hover { background: #ffcc00; }
+
+        @media (max-width: 600px) {
+            .problem-card { flex-direction: column; text-align: left; }
+            .problem-img { width: 100%; height: 200px; }
+            .hero-text h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">JETWASH EXPRESS</div>
+        <a href="layanan.html" class="btn-back">
+            <span>&larr;</span> Kembali
+        </a>
+    </nav>
+
+    <!-- HEADER IMAGE (OFFLINE: poles mobil.jpg) -->
+    <header class="detail-hero">
+        <div class="hero-text" data-aos="zoom-in">
+            <h1>Auto Detailing & Nano Coating</h1>
+            <p>Teknologi perlindungan cat terbaik untuk mengembalikan kilap "Wet Look" dan melindungi dari cuaca ekstrem.</p>
+        </div>
+    </header>
+
+    <section class="container">
+        
+        <!-- MASALAH CAT -->
+        <div class="problem-section">
+            <h2>Musuh Utama Cat Mobil Anda</h2>
+
+            <!-- Masalah 1: Swirl -->
+            <div class="problem-card" data-aos="fade-up">
+                <div class="problem-img">
+                    <!-- Mengambil file masalah-swirl.jpg -->
+                    <img src="../assets/images/masalah-swirl.jpg" alt="Swirl Mark">
+                </div>
+                <div class="problem-text">
+                    <h3>1. Swirl Mark (Jaring Laba-laba)</h3>
+                    <p>
+                        <strong>Gejala:</strong> Goresan halus melingkar yang terlihat jelas di bawah sinar matahari.<br>
+                        <strong>Penyebab:</strong> Mencuci mobil dengan spon kotor atau lap kasar.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Masalah 2: Jamur -->
+            <div class="problem-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="problem-img">
+                    <!-- Mengambil file masalah-jamur.jpg -->
+                    <img src="../assets/images/masalah-jamur.jpg" alt="Jamur Body">
+                </div>
+                <div class="problem-text">
+                    <h3>2. Waterspot (Jamur Body)</h3>
+                    <p>
+                        <strong>Gejala:</strong> Bercak putih keras seperti pulau-pulau kecil.<br>
+                        <strong>Penyebab:</strong> Air hujan yang mengering di body mobil (mineral deposit).
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- TANDA CHECKLIST -->
+        <div class="clue-box" data-aos="fade-in">
+            <h3>🔍 Cek Mobil Anda Sekarang! Apakah ada tanda ini?</h3>
+            <div class="clue-grid">
+                <div class="clue-item"><span>!</span> Warna cat kusam</div>
+                <div class="clue-item"><span>!</span> Banyak baret halus</div>
+                <div class="clue-item"><span>!</span> Permukaan kasar</div>
+                <div class="clue-item"><span>!</span> Air menggenang</div>
+                <div class="clue-item"><span>!</span> Lampu menguning</div>
+            </div>
+        </div>
+
+        <!-- WARNING -->
+        <div class="important-note" data-aos="fade-up">
+            <span style="font-size: 2.5rem;">⚠️</span>
+            <div>
+                <strong>PENTING:</strong><br>
+                Jika jamur dan baret menembus lapisan pernis (Clear Coat), cat mobil TIDAK BISA dipoles lagi dan harus dicat ulang.
+            </div>
+        </div>
+
+        <!-- PAKET HARGA -->
+        <h2 style="text-align: center; margin-bottom: 40px; font-weight:800; color:var(--dark);">Pilih Paket Proteksi</h2>
+        
+        <div class="pricing-grid">
+            <div class="plan-card" data-aos="flip-left">
+                <div class="plan-name">POLES EXPRESS</div>
+                <div class="plan-price">Rp 800.000</div>
+                <ul class="plan-features">
+                    <li>Cuci Detailing Premium</li>
+                    <li>Clay Bar & Tar Remover</li>
+                    <li>3-Step Polishing</li>
+                    <li>Wax Protection</li>
+                    <li>Detailing Velg & Ban</li>
+                </ul>
+                <a href="booking.html" class="btn-book btn-basic">Pilih Paket Poles</a>
+            </div>
+
+            <div class="plan-card premium" data-aos="flip-right">
+                <div class="badge">BEST SELLER</div>
+                <div class="plan-name">NANO CERAMIC 9H</div>
+                <div class="plan-price">Rp 2.500.000</div>
+                <ul class="plan-features">
+                    <li><strong>Semua fitur Poles Express</strong></li>
+                    <li>Detailing Ruang Mesin</li>
+                    <li>Coating Kaca (Glass Fusion)</li>
+                    <li><strong>Nano Ceramic 9H (2 Layer)</strong></li>
+                    <li>Garansi Kilap 2 Tahun</li>
+                </ul>
+                <a href="booking.html" class="btn-book btn-premium">Pilih Coating</a>
+            </div>
+        </div>
+
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init();</script>
+</body>
+</html>

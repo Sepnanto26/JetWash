@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Cuci - JetWash Express</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- CSS Utama -->
+    <link rel="stylesheet" href="../assets/css/style.css">
+
+    <style>
+        /* STYLE KHUSUS HALAMAN DETAIL */
+        :root { --primary: #004aad; --dark: #002a61; --accent: #ffb700; --light: #f4f7f6; }
+        body { font-family: 'Poppins', sans-serif; background: var(--light); color: #333; margin: 0; padding: 0; }
+        
+        /* Navbar Simple */
+        nav { background: var(--dark); padding: 15px 20px; color: white; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: 800; font-size: 1.2rem; }
+        .btn-back { color: white; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 5px; }
+        .btn-back:hover { color: var(--accent); }
+
+        /* Hero Image */
+        .detail-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover; background-position: center;
+            display: flex; align-items: center; justify-content: center; text-align: center; color: white;
+        }
+        .hero-text h1 { font-size: 3rem; font-weight: 800; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px; }
+        .hero-text p { font-size: 1.2rem; font-weight: 300; }
+
+        /* Content */
+        .container { max-width: 1000px; margin: auto; padding: 50px 20px; }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 { color: var(--dark); font-weight: 700; font-size: 2rem; }
+
+        /* Grid Problems */
+        .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 60px; }
+        .problem-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); text-align: center; border-bottom: 4px solid var(--primary); }
+        .icon-large { font-size: 3rem; margin-bottom: 15px; display: block; }
+        
+        /* Pricing Table */
+        .price-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid #eee; display: flex; flex-direction: column; }
+        .price-header { background: var(--dark); color: white; padding: 20px; text-align: center; }
+        .price-body { padding: 30px; text-align: center; }
+        .price { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 15px 0; }
+        .features ul { list-style: none; padding: 0; text-align: left; margin-bottom: 30px; }
+        .features li { padding: 10px 0; border-bottom: 1px dashed #ddd; }
+        .btn-book { display: block; width: 100%; padding: 15px; background: var(--accent); color: var(--dark); font-weight: bold; text-align: center; border-radius: 50px; text-decoration: none; }
+        .btn-book:hover { background: #ffcc00; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">JETWASH EXPRESS</div>
+        <a href="layanan.html" class="btn-back">&larr; Kembali ke Layanan</a>
+    </nav>
+
+    <header class="detail-hero">
+        <div class="hero-text" data-aos="fade-up">
+            <h1>Cuci Hidrolik Premium</h1>
+            <p>Perawatan rutin untuk menjaga kebersihan sasis dan kilap body mobil Anda.</p>
+        </div>
+    </header>
+
+    <section class="container">
+        
+        <div class="section-title" data-aos="fade-up">
+            <h2>Mengapa Harus Cuci Rutin?</h2>
+            <p>Jalanan Jakarta penuh aspal, minyak, dan tanah asam yang merusak.</p>
+        </div>
+
+        <div class="problem-grid">
+            <div class="problem-card" data-aos="fade-up" data-aos-delay="100">
+                <span class="icon-large">🛡️</span>
+                <h3>Mencegah Karat (Korosi)</h3>
+                <p>Lumpur yang menempel di sasis (kolong) menyimpan kelembapan. Jika dibiarkan, besi sasis akan berkarat dan keropos.</p>
+            </div>
+            <div class="problem-card" data-aos="fade-up" data-aos-delay="200">
+                <span class="icon-large">☀️</span>
+                <h3>Menjaga Kilap Cat</h3>
+                <p>Kotoran burung dan getah pohon bersifat asam. Jika tidak segera dicuci dengan sabun pH balanced, akan meninggalkan bercak permanen.</p>
+            </div>
+        </div>
+
+        <div class="section-title">
+            <h2>Pilihan Paket Cuci</h2>
+        </div>
+
+        <div class="problem-grid"> <!-- Pakai grid yang sama biar rapi -->
+            <!-- Paket 1 -->
+            <div class="price-card" data-aos="flip-left">
+                <div class="price-header"><h3>REGULAR WASH</h3></div>
+                <div class="price-body">
+                    <div class="price">Rp 50.000</div>
+                    <div class="features">
+                        <ul>
+                            <li>✅ Cuci Body Snow Wash</li>
+                            <li>✅ Semir Ban</li>
+                            <li>✅ Vacuum Interior Ringan</li>
+                            <li>❌ Angkat Hidrolik</li>
+                        </ul>
+                    </div>
+                    <a href="booking.html" class="btn-book">Pilih Paket</a>
+                </div>
+            </div>
+
+            <!-- Paket 2 -->
+            <div class="price-card" data-aos="flip-right">
+                <div class="price-header" style="background: var(--primary);"><h3>PREMIUM HIDROLIK</h3></div>
+                <div class="price-body">
+                    <div class="price">Rp 80.000</div>
+                    <div class="features">
+                        <ul>
+                            <li>✅ <strong>Angkat Hidrolik (Cuci Kolong)</strong></li>
+                            <li>✅ Cuci Body Snow Wash Premium</li>
+                            <li>✅ Semir Ban & Dashboard</li>
+                            <li>✅ Vacuum Interior & Bagasi</li>
+                        </ul>
+                    </div>
+                    <a href="booking.html" class="btn-book">Pilih Paket</a>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>AOS.init();</script>
+</body>
+</html>
